@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOMINO Live — Project Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--panel:#131b29;--panel-2:#192435;--line:#28374a;--ink:#ecf3fb;--muted:#98aabe;--teal:#4ce1c3;--orange:#f9ae76;--blue:#83abff;--slate:#394e69;--red:#fb888c;--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:9px;padding:9px 12px}button{cursor:pointer;font-weight:650}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}button.primary{background:var(--teal);color:#09261f;border-color:var(--teal)}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--teal)}.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.rail{background:#0e1623;border-right:1px solid var(--line);padding:26px 17px;position:sticky;height:100vh;top:0;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;border-radius:12px;background:#1b3c3b;display:grid;place-content:center;grid-template-columns:repeat(2,7px);gap:4px;transform:rotate(-8deg)}.mark i{display:block;width:7px;height:7px;border-radius:2px;background:var(--teal)}.mark i:last-child{opacity:.4}.brand b{display:block;font-size:17px;letter-spacing:.03em}.brand small,.muted{color:var(--muted);font-size:12px}.nav{display:grid;gap:5px}.nav a{padding:10px 12px;color:#b2c4d6;text-decoration:none;border-radius:8px}.nav a:hover{background:var(--panel-2);color:var(--teal)}.rail-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 3px;color:var(--muted);font-size:12px}.workspace{min-width:0;padding:30px clamp(18px,3vw,42px) 50px;max-width:1700px;width:100%;margin:auto}.header{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}.header h1{font-size:32px;letter-spacing:-.035em;margin:0}.header p{margin:3px 0 0;color:var(--muted)}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.strip{margin:20px 0 12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:12px 15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.strip.live{border-left-color:var(--teal)}.strip strong{color:var(--orange)}.strip.live strong{color:var(--teal)}.source-meta{font-size:12px;color:var(--muted)}.reportbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 20px}.reportbar label{color:var(--muted)}.reportbar select{max-width:100%;flex:1;min-width:160px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.kpi{padding:17px 18px}.kpi .label{color:var(--muted);font-size:12px}.kpi strong{font-size:37px;letter-spacing:-.055em;line-height:1.2;display:block;margin:6px 0}.kpi small{color:var(--muted);font-size:12px;display:block;min-height:18px}.teal{color:var(--teal)}.orange{color:var(--orange)}.blue{color:var(--blue)}.panel{padding:20px;margin-bottom:17px;scroll-margin-top:15px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;margin-bottom:16px}h2{font-size:17px;margin:0 0 3px;letter-spacing:-.025em}h3{font-size:14px;margin:0 0 8px}.panel p{margin:0 0 10px}.double{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:17px}.dist{display:grid;gap:12px}.phase{display:grid;grid-template-columns:110px 1fr 45px;gap:9px;align-items:center;font-size:12px}.track{height:22px;border-radius:5px;background:#26354a;overflow:hidden}.fill{height:100%;min-width:0;border-radius:5px}.fill.ref{background:#668be0}.fill.stress{background:var(--orange)}.fill.rec{background:var(--teal)}.gain{background:#132f2e;border:1px solid #285552;padding:11px;border-radius:9px;margin-top:18px;color:#b5f7e8}.risk-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend-swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.hist{height:155px;display:flex;align-items:flex-end;gap:8px;overflow:auto;padding:0 0 2px}.hist-group{height:100%;display:grid;grid-template-rows:1fr 24px;min-width:25px;flex:1;text-align:center;color:var(--muted);font-size:10px}.hist-bars{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}.hist-bars i{max-width:17px;width:40%;border-radius:3px 3px 0 0}.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:9px}.stats strong{display:block;font-size:18px}.stats div{font-size:11px;color:var(--muted)}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls input{min-width:120px;max-width:220px}.legend{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px;margin:0 0 13px}.scroll{overflow:auto}.gantt{min-width:650px}.g-row{display:grid;grid-template-columns:230px 1fr 55px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #1f2a39}.g-grid{position:relative;height:28px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--step) - 1px),#28374a calc(var(--step) - 1px),#28374a var(--step));border-left:1px solid #344154;border-right:1px solid #344154}.g-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.job{position:absolute;top:5px;height:18px;border:0;border-radius:4px;padding:0 4px;min-width:2px;overflow:hidden;font-size:10px;line-height:18px;color:#101824;background:var(--blue);font-weight:700;text-align:center}.job.critical{background:var(--orange)}.job.selected{outline:2px solid var(--teal);outline-offset:2px}.taskname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-size:12px;color:var(--ink);text-align:left;padding:4px;border:0;background:transparent}.taskname:hover{color:var(--teal)}.taskname.selected{color:var(--teal)}.graph-wrap{overflow:auto;position:relative;min-height:125px}.graph{position:relative;display:flex;gap:34px;align-items:center;min-width:max-content;padding:8px 8px 13px;isolation:isolate}.graph canvas{position:absolute;z-index:-1;left:0;top:0;pointer-events:none}.col{display:grid;gap:12px;width:160px;flex:0 0 160px}.node{width:100%;min-height:55px;white-space:normal;text-align:left;font-size:12px;line-height:1.3;background:#1b2a3c;border:1px solid #425b74}.node.critical{border-color:#ce905f}.node.selected{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}.node b{color:var(--muted);display:block;font-size:10px;margin-bottom:3px}.selected-detail{padding:11px 13px;background:#101824;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px;margin-top:10px;overflow-wrap:anywhere}.selected-detail strong{color:var(--ink)}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:nowrap}td,th{padding:9px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted);background:#172131}td:first-child{white-space:normal;min-width:145px}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#253449;color:#c3d0e0}.pill.high{background:#462e29;color:#ffd0ad}.pill.low{background:#253946;color:#b1d8e3}.pill.critical{background:#4c3929;color:var(--orange)}.pill.pass{background:#173f35;color:var(--teal)}.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.proof{background:#101824;border:1px solid var(--line);border-radius:9px;padding:12px}.proof strong{display:block;margin:0 0 6px}.hashline{overflow-wrap:anywhere;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px}.proofline{margin-top:12px}.foot{margin-top:14px;color:var(--muted);font-size:12px}.alert{padding:11px;border:1px solid #65343b;background:#321f29;color:#ffd7db;border-radius:9px;margin:12px 0}.empty{color:var(--muted);padding:18px 0}#dropzone.drag{outline:2px dashed var(--teal);outline-offset:4px}#importFile{display:none}.compare-row{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:14px 0}.compare-row strong{font-size:25px}.compare-row span{font-size:12px;color:var(--muted)}.compare-row .arr{color:var(--muted)}.recommend{font-size:13px;background:#101824;padding:13px;border-radius:10px;border:1px solid var(--line);margin-top:10px}.recommend strong{color:var(--teal)}.data-detail{margin-top:8px}.hidden{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:1050px){.shell{grid-template-columns:175px minmax(0,1fr)}.workspace{padding:24px 20px}.double{grid-template-columns:1fr}.kpi strong{font-size:31px}.rail{padding:22px 11px}.brand b{font-size:15px}}@media(max-width:740px){.shell{display:block}.rail{position:static;display:block;height:auto;padding:12px 15px}.nav{display:flex;overflow:auto;margin-top:10px;white-space:nowrap}.nav a{font-size:12px;padding:6px 8px}.rail-foot{display:none}.workspace{padding:20px 13px}.header h1{font-size:27px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:13px}.panel{padding:14px}.proofs{grid-template-columns:1fr}.reportbar select{font-size:12px}.phase{grid-template-columns:90px 1fr 38px}}
+@media print{.rail,.actions,.controls,.reportbar,#error{display:none!important}.shell{display:block}.workspace{padding:0}.panel,.kpi{break-inside:avoid}body{color:#112338;background:white}.panel,.kpi,.strip{background:white;color:#112338}.source-meta,.muted,.foot,.kpi small,.kpi .label{color:#405368}.panel{border-color:#cad6df}}
+</style>
+<style>#station{margin:12px 0 16px;background:#102729;border:1px solid #285552;border-radius:10px;padding:13px 15px;color:#b5f7e8;font-size:13px}#station b{color:#4ce1c3}#station .muted{display:block;margin-top:3px}@media(max-width:1150px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body><div class="shell"><aside class="rail"><div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>DOMINO LIVE</b><small>Project Intelligence</small></div></div>
+<nav class="nav" aria-label="Navigation"><a href="#overview">Vue d’ensemble</a><a href="#planning">Planning</a><a href="#dependencies">Dépendances</a><a href="#recovery">Récupération</a><a href="#tasks">Tâches</a><a href="#history">Historique</a><a href="#evidence">Vérification</a></nav><div class="rail-foot">Lecture locale des rapports<br>Version 0.4 · aucune API ni télémétrie</div></aside>
+<main class="workspace" id="dropzone"><header class="header"><div><h1>Centre de pilotage</h1><p>Simulations de délais, dépendances et plans de récupération</p></div><div class="actions"><button id="privacy" aria-pressed="true">Dépôt masqué</button><button id="sample">Exemple local</button><button id="import" class="primary">Importer rapport(s) JSON</button><input id="importFile" type="file" accept=".json,application/json" multiple><button id="print" title="Imprimer ou enregistrer en PDF">Imprimer</button></div></header>
+<div id="station" role="status">Connexion à DOMINO Station...</div><div id="error" class="alert hidden" role="alert"></div><div id="source" class="strip" role="status"></div>
+<div class="reportbar"><label for="report">Rapport affiché</label><select id="report"></select><button id="reset">Vider les imports</button></div>
+<section id="overview" class="kpis"></section>
+<div class="double"><section class="panel"><div class="panel-head"><div><h2>Impact sur le délai</h2><div class="muted">Jours de travail modélisés, depuis J0</div></div></div><div id="phases"></div></section><section class="panel"><div class="panel-head"><div><h2>Distribution des risques</h2><div id="riskDesc" class="muted"></div></div></div><div id="risk"></div></section></div>
+<section class="panel" id="planning"><div class="panel-head"><div><h2>Planning interactif</h2><div class="muted">Sélectionnez une tâche pour consulter ses hypothèses.</div></div><div class="controls"><label for="plan">Scénario</label><select id="plan"><option value="baseline">Référence</option><option value="scenario">Incident</option><option value="recovery">Récupération</option></select><input id="search" type="search" placeholder="Rechercher une tâche" aria-label="Rechercher une tâche"><select id="filter" aria-label="Filtre des tâches"><option value="all">Toutes</option><option value="critical">Chemin critique</option><option value="high">Priorité haute</option><option value="normal">Priorité normale</option><option value="low">Priorité basse</option></select></div></div>
+<div class="legend"><span><i class="legend-swatch" style="background:var(--blue)"></i>Autre tâche</span><span><i class="legend-swatch" style="background:var(--orange)"></i>Chemin critique calculé</span><span id="visibleCount"></span></div><div class="scroll"><div class="gantt" id="gantt"></div></div><div id="detail" class="selected-detail" aria-live="polite"></div></section>
+<section class="panel" id="dependencies"><div class="panel-head"><div><h2>Carte des dépendances</h2><div class="muted">Les liens suivent les dépendances explicites des tâches. Les filtres du planning ne masquent pas le graphe.</div></div></div><div class="graph-wrap"><div class="graph" id="graph"></div></div></section>
+<section class="panel" id="recovery"><div class="panel-head"><div><h2>Plans de récupération</h2><div class="muted">Front de solutions proposées par le moteur, sans promesse de faisabilité opérationnelle.</div></div></div><div id="rec"></div></section>
+<section class="panel" id="tasks"><div class="panel-head"><div><h2>Liste structurée</h2><div class="muted">Les filtres du planning s’appliquent à cette liste.</div></div></div><div class="scroll"><table><thead><tr><th>Tâche</th><th>Priorité</th><th>Effort</th><th>Dépendances</th><th>Créneau</th><th>Équipe</th><th>Chemin critique</th></tr></thead><tbody id="taskrows"></tbody></table></div></section>
+<section class="panel" id="history"><div class="panel-head"><div><h2>Historique et changements</h2><div class="muted">Importez plusieurs captures compatibles pour comparer la référence.</div></div></div><div id="changes"></div></section>
+<section class="panel" id="evidence"><div class="panel-head"><div><h2>Vérification des données</h2><div class="muted">Contrôles locaux du contenu importé, sans attestation indépendante de provenance.</div></div></div><div id="proof"></div></section>
+<div class="foot">Les durées sont des simulations fondées sur les estimations saisies. L’agent ne modifie pas les tickets. Le rapport ne démontre ni un résultat commercial ni une précision empirique.</div>
+</main></div>
+<script type="application/json" id="example">{
+  "schema": "domino-evidence/1",
+  "capturedAt": "2026-12-26T22:21:24.750Z",
+  "mode": "FIXTURE",
+  "repo": "domino-fixture/project",
+  "capacity": 3,
+  "engineHash": "0d40558857dc4c3f9eaba014c01df0df8cbe4942b18180f32a9a9e0d142a7e6c",
+  "inputHash": "0222403b631d5a5b58c0a5dd27186b8cbbb365d48beec7ff1afd71bfb4722c46",
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Scope definition",
+      "duration": 2,
+      "deps": [],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; aucune dépendance explicite détectée"
+    },
+    {
+      "id": "2",
+      "title": "Data contract",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "3",
+      "title": "Interactive mockup",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "4",
+      "title": "Data connector",
+      "duration": 4,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #2"
+    },
+    {
+      "id": "5",
+      "title": "Calculation engine",
+      "duration": 5,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:5d ; dépendances explicites #2"
+    },
+    {
+      "id": "6",
+      "title": "User interface",
+      "duration": 4,
+      "deps": [
+        "3",
+        "2"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #3, #2"
+    },
+    {
+      "id": "7",
+      "title": "Integration tests",
+      "duration": 3,
+      "deps": [
+        "4",
+        "5",
+        "6"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #4, #5, #6"
+    },
+    {
+      "id": "8",
+      "title": "Documentation",
+      "duration": 2,
+      "deps": [
+        "6"
+      ],
+      "priority": "low",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; dépendances explicites #6"
+    },
+    {
+      "id": "9",
+      "title": "Final demonstration",
+      "duration": 1,
+      "deps": [
+        "7",
+        "8"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:1d ; dépendances explicites #7, #8"
+    }
+  ],
+  "analysis": {
+    "baseline": {
+      "capacity": 3,
+      "policy": "critical",
+      "total": 14,
+      "effort": 27,
+      "utilization": 64,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 5,
+          "end": 10,
+          "worker": 1,
+          "duration": 5
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 3,
+          "duration": 4
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 10,
+          "end": 13,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 13,
+          "end": 14,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 14,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "scenario": {
+      "capacity": 2,
+      "policy": "critical",
+      "total": 18,
+      "effort": 27,
+      "utilization": 75,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 1,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 9,
+          "end": 14,
+          "worker": 1,
+          "duration": 5
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 14,
+          "end": 17,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 17,
+          "end": 18,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 14,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "events": [
+      {
+        "id": "5",
+        "delay": 3
+      }
+    ],
+    "release": {
+      "5": 8
+    },
+    "delta": 4,
+    "recovery": {
+      "tested": 67,
+      "preferred": {
+        "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+        "extraResources": 0,
+        "policy": "critical",
+        "accelerations": [
+          {
+            "id": "1",
+            "days": 1
+          },
+          {
+            "id": "5",
+            "days": 1
+          }
+        ],
+        "acceleratedDays": 2,
+        "total": 16,
+        "gain": 2,
+        "gap": 2,
+        "label": "−1 j · Scope definition / −1 j · Calculation engine",
+        "plan": {
+          "capacity": 2,
+          "policy": "critical",
+          "total": 16,
+          "effort": 25,
+          "utilization": 78,
+          "records": [
+            {
+              "id": "1",
+              "title": "Scope definition",
+              "start": 0,
+              "end": 1,
+              "worker": 1,
+              "duration": 1
+            },
+            {
+              "id": "2",
+              "title": "Data contract",
+              "start": 1,
+              "end": 4,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "3",
+              "title": "Interactive mockup",
+              "start": 1,
+              "end": 4,
+              "worker": 2,
+              "duration": 3
+            },
+            {
+              "id": "4",
+              "title": "Data connector",
+              "start": 4,
+              "end": 8,
+              "worker": 1,
+              "duration": 4
+            },
+            {
+              "id": "6",
+              "title": "User interface",
+              "start": 4,
+              "end": 8,
+              "worker": 2,
+              "duration": 4
+            },
+            {
+              "id": "5",
+              "title": "Calculation engine",
+              "start": 8,
+              "end": 12,
+              "worker": 1,
+              "duration": 4
+            },
+            {
+              "id": "8",
+              "title": "Documentation",
+              "start": 8,
+              "end": 10,
+              "worker": 2,
+              "duration": 2
+            },
+            {
+              "id": "7",
+              "title": "Integration tests",
+              "start": 12,
+              "end": 15,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "9",
+              "title": "Final demonstration",
+              "start": 15,
+              "end": 16,
+              "worker": 1,
+              "duration": 1
+            }
+          ],
+          "criticalPath": [
+            "1",
+            "2",
+            "4",
+            "7",
+            "9"
+          ],
+          "dependencyMinimum": 12,
+          "depth": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 3,
+            "8": 3,
+            "9": 4
+          }
+        }
+      },
+      "front": [
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            },
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 2,
+          "total": 16,
+          "gain": 2,
+          "gap": 2,
+          "label": "−1 j · Scope definition / −1 j · Calculation engine"
+        },
+        {
+          "key": "[1,\"critical\",[{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 16,
+          "gain": 2,
+          "gap": 2,
+          "label": "+1 ressource / −1 j · Calculation engine"
+        },
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 17,
+          "gain": 1,
+          "gap": 3,
+          "label": "−1 j · Scope definition"
+        },
+        {
+          "key": "[1,\"critical\",[]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [],
+          "acceleratedDays": 0,
+          "total": 17,
+          "gain": 1,
+          "gap": 3,
+          "label": "+1 ressource"
+        }
+      ]
+    },
+    "risk": {
+      "scenario": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 18,
+        "p50": 20,
+        "p90": 20,
+        "min": 18,
+        "max": 20,
+        "onTime": 50,
+        "mean": 19.19375,
+        "histogram": [
+          {
+            "day": 18,
+            "count": 50
+          },
+          {
+            "day": 19,
+            "count": 29
+          },
+          {
+            "day": 20,
+            "count": 81
+          }
+        ]
+      },
+      "recovery": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 18,
+        "p50": 18,
+        "p90": 19,
+        "min": 16,
+        "max": 19,
+        "onTime": 108,
+        "mean": 17.7,
+        "histogram": [
+          {
+            "day": 16,
+            "count": 50
+          },
+          {
+            "day": 18,
+            "count": 58
+          },
+          {
+            "day": 19,
+            "count": 52
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "baseline": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 3,
+      "finish": 14,
+      "passed": true
+    },
+    "scenario": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 18,
+      "passed": true
+    },
+    "recovery": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 16,
+      "passed": true
+    }
+  },
+  "comparison": null,
+  "limits": [
+    "Inputs are issue labels and explicit dependency lines; not measured forecasts.",
+    "Plan heuristic, not proven globally optimal.",
+    "Risk frequencies assumed and seeded, not empirical.",
+    "Hash identifies the normalized input, not independent proof of a real gateway or identity.",
+    "No remote write performed."
+  ]
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max, assert=(v,m)=>{if(!v)throw Error(m)};
+let data=null,reports=[],chosen='',checks={},fingerprint='',maskRepo=true;const displayRepo=r=>maskRepo?'Dépôt de démonstration (masqué)':r;const names={baseline:'Référence',scenario:'Incident',recovery:'Récupération'};
+const modeLabels={FIXTURE:'EXEMPLE FICTIF',LOCAL_MOCK_GATEWAY:'PASSERELLE SIMULÉE',GITHUB_CLI_READ_ONLY_UNATTESTED:'GITHUB LOCAL · NON ATTESTÉ',LIVE_GATEWAY_UNATTESTED:'SPRITE CLOUD · NON ATTESTÉ'};
+function validate(d){
+ assert(d&&d.schema==='domino-evidence/1','Format de rapport incompatible.');
+ assert(typeof d.mode==='string'&&Object.hasOwn(modeLabels,d.mode),'Mode de rapport inconnu.');
+ assert(typeof d.repo==='string'&&d.repo.length<=200&&Number.isFinite(Date.parse(d.capturedAt))&&int(d.capacity,1,30),'Métadonnées invalides.');
+ assert(typeof d.inputHash==='string'&&/^[a-f0-9]{64}$/.test(d.inputHash)&&typeof d.engineHash==='string'&&/^[a-f0-9]{64}$/.test(d.engineHash),'Empreinte invalide.');
+ assert(Array.isArray(d.tasks)&&d.tasks.length>0&&d.tasks.length<=150,'Nombre de tâches invalide.');
+ const map=new Map();for(const t of d.tasks){assert(t&&typeof t.id==='string'&&/^[-\w]{1,40}$/.test(t.id)&&!map.has(t.id)&&typeof t.title==='string'&&t.title.length<=500&&int(t.duration,1,365)&&Array.isArray(t.deps)&&t.deps.every(x=>typeof x==='string')&&['high','normal','low'].includes(t.priority),'Tâche invalide.');map.set(t.id,t)}
+ for(const t of d.tasks)assert(t.deps.every(x=>map.has(x)&&x!==t.id),'Dépendance non résolue.');
+ const a=d.analysis;assert(a&&a.baseline&&a.scenario&&a.recovery&&a.risk,'Analyse absente.');assert(int(a.recovery.tested,0,1000000),'Nombre de solutions invalide.');
+ const release=a.release??{};for(const v of Object.values(release))assert(int(v,0,100000),'Contrainte temporelle invalide.');
+ function verify(p,adjust={},useRelease=false){
+  assert(p&&int(p.total,1,100000)&&int(p.capacity,1,30)&&Array.isArray(p.records)&&p.records.length===map.size&&Array.isArray(p.criticalPath)&&p.criticalPath.every(x=>map.has(x)),'Planning invalide.');
+  const rows=new Map();for(const r of p.records){assert(map.has(r.id)&&!rows.has(r.id)&&int(r.start,0,p.total)&&int(r.end,1,p.total)&&r.end>r.start&&int(r.worker,1,p.capacity)&&r.end-r.start===map.get(r.id).duration-(adjust[r.id]||0),'Créneau invalide : '+r.id);rows.set(r.id,r);}
+  for(const t of d.tasks){const r=rows.get(t.id);assert(t.deps.every(x=>rows.get(x).end<=r.start)&&(!useRelease||r.start>=(release[t.id]||0)),'Dépendance ou date non respectée : '+t.id)}
+  for(let j=1;j<=p.capacity;j++){const seq=p.records.filter(r=>r.worker===j).sort((x,y)=>x.start-y.start);for(let i=1;i<seq.length;i++)assert(seq[i-1].end<=seq[i].start,'Chevauchement de ressources.')}
+  assert(Math.max(...p.records.map(r=>r.end))===p.total,'Durée totale incohérente.');return true;
+ }
+ verify(a.baseline);verify(a.scenario,{},true);const checked={baseline:true,scenario:true};
+ const best=a.recovery.preferred;if(best){assert(Array.isArray(best.accelerations),'Accélérations invalides.');const adj=Object.create(null);for(const x of best.accelerations){assert(map.has(x.id)&&int(x.days,1,map.get(x.id).duration-1)&&!Object.hasOwn(adj,x.id),'Accélération invalide.');adj[x.id]=x.days}verify(best.plan,adj,true);assert(best.total===best.plan.total&&best.gain===a.scenario.total-best.total,'Gain incohérent.');checked.recovery=true;}
+ assert(a.recovery.front instanceof Array&&a.recovery.front.length<=1000&&a.recovery.front.every(x=>x&&int(x.total,1,100000)&&int(x.extraResources,0,30)&&int(x.acceleratedDays,0,100000)&&Number.isFinite(x.gain)),'Front de récupération invalide.');
+ for(const r of [a.risk.scenario,a.risk.recovery].filter(Boolean)){assert(int(r.samples,1,1000000)&&int(r.deadline,0,100000)&&int(r.onTime,0,r.samples)&&int(r.p50,0,100000)&&int(r.p90,r.p50,100000)&&Array.isArray(r.histogram)&&r.histogram.length<=2000&&r.histogram.every(x=>int(x.day,0,100000)&&int(x.count,0,r.samples))&&r.histogram.reduce((t,x)=>t+x.count,0)===r.samples,'Distribution de risques invalide.')}
+ assert(a.risk.scenario,'Distribution initiale absente.');return checked;
+}
+const reportKey=d=>[d.mode,d.repo,d.capturedAt,d.inputHash].join('|');
+function err(t){$('error').textContent=t;$('error').classList.toggle('hidden',!t)}
+function compatible(a,b){return a.mode===b.mode&&a.repo===b.repo&&a.engineHash===b.engineHash&&a.capacity===b.capacity}
+function add(d,label){const c=validate(d);const key=reportKey(d);if(!reports.some(x=>x.key===key))reports.push({d,key,label,c});return key;}
+function updateSelect(key){reports.sort((a,b)=>Date.parse(b.d.capturedAt)-Date.parse(a.d.capturedAt));$('report').innerHTML=reports.map(x=>'<option value="'+esc(x.key)+'">'+esc(modeLabels[x.d.mode]+' · '+displayRepo(x.d.repo)+' · '+new Date(x.d.capturedAt).toLocaleString('fr-FR'))+'</option>').join('');$('report').value=key;show(key)}
+async function importFiles(files){let key,errors=[];for(const f of files){try{if(f.size>5e6)throw Error('Fichier > 5 Mo');const d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));key=add(d,f.name)}catch(e){errors.push(f.name+' : '+e.message)}}if(key)updateSelect(key);err(errors.join(' / '))}
+function demo(){const d=JSON.parse($('example').textContent);updateSelect(add(d,'Exemple de référence'))}
+function show(key){const x=reports.find(v=>v.key===key);if(!x)return;data=x.d;checks=x.c;chosen=data.tasks[0].id;fingerprint='Vérification de l’empreinte en cours…';$('plan').value='baseline';$('search').value='';$('filter').value='all';render();verifyHash(key,data)}
+async function verifyHash(key,d){let result='Empreinte non calculable dans ce navigateur.';try{if(crypto.subtle){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(d.tasks)));const hash=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');result=hash===d.inputHash?'Empreinte SHA-256 des tâches concordante.':'Attention : empreinte des tâches différente !'}}catch{}if(data&&reportKey(data)===key){fingerprint=result;renderProof()}}
+function render(){
+ const d=data,a=d.analysis,best=a.recovery.preferred;
+ $('source').classList.toggle('live',d.mode==='LIVE_GATEWAY_UNATTESTED');$('source').innerHTML='<div><strong>'+esc(modeLabels[d.mode])+'</strong> <span class="source-meta">· '+esc(displayRepo(d.repo))+'</span><div class="source-meta">'+esc(new Date(d.capturedAt).toLocaleString('fr-FR'))+' · '+(d.mode==='FIXTURE'?'Données de démonstration, sans connexion distante.':'Provenance déclarée par le rapport, non attestée indépendamment.')+'</div></div><span class="source-meta">'+d.tasks.length+' tâches · '+a.baseline.capacity+' ressources de référence</span>';
+ const k=[['Référence','J'+a.baseline.total,'Planning initial','blue'],['Après incident','J'+a.scenario.total,((a.scenario.total-a.baseline.total)>=0?'+':'')+(a.scenario.total-a.baseline.total)+' j vs référence','orange'],['Récupération',best?'J'+best.total:'—',best?best.gain+' j récupérés dans le modèle':'Aucune solution','teal'],['Variantes évaluées',a.recovery.tested,'Recherche heuristique','']];
+ $('overview').innerHTML=k.map(([l,v,s,c])=>'<div class="kpi"><div class="label">'+l+'</div><strong class="'+c+'">'+v+'</strong><small>'+s+'</small></div>').join('');
+ const max=Math.max(a.baseline.total,a.scenario.total,best?.total||0);const phases=[['Référence',a.baseline.total,'ref'],['Incident',a.scenario.total,'stress'],['Récupération',best?.total,'rec']];
+ $('phases').innerHTML='<div class="dist">'+phases.map(([l,v,c])=>'<div class="phase"><span>'+l+'</span><div class="track"><div class="fill '+c+'" style="width:'+(v?v/max*100:0)+'%"></div></div><b>'+(v?'J'+v:'—')+'</b></div>').join('')+'</div>'+(best?'<div class="gain"><strong>'+best.gain+' jour(s) récupéré(s)</strong> · écart résiduel : '+(best.total-a.baseline.total)+' j par rapport à la référence.</div>':'<div class="empty">Aucun plan préférentiel disponible.</div>');
+ renderRisk();renderPlan();renderRecovery();renderHistory();renderProof();
+}
+function renderRisk(){const r=data.analysis.risk,s=r.scenario,b=r.recovery;const days=[...new Set([s,b].filter(Boolean).flatMap(x=>x.histogram.map(y=>y.day)))].sort((a,b)=>a-b),max=Math.max(1,...[s,b].filter(Boolean).flatMap(x=>x.histogram.map(y=>y.count)));
+ $('riskDesc').textContent=s.samples+' tirages simulés · échéance J'+s.deadline+' · hypothèses, non statistiques observées';
+ const get=(r,d)=>r?.histogram.find(x=>x.day===d)?.count||0;
+ $('risk').innerHTML='<div class="risk-legend"><span><i class="legend-swatch" style="background:var(--orange)"></i>Incident</span><span><i class="legend-swatch" style="background:var(--teal)"></i>Récupération</span></div><div class="hist">'+days.map(d=>'<div class="hist-group"><div class="hist-bars"><i style="height:'+get(s,d)/max*100+'%;background:var(--orange)" title="'+get(s,d)+' tirages à J'+d+'"></i><i style="height:'+get(b,d)/max*100+'%;background:var(--teal)" title="'+get(b,d)+' tirages à J'+d+'"></i></div><span>J'+d+'</span></div>').join('')+'</div><div class="stats"><div>À échéance · incident<strong class="orange">'+Math.round(100*s.onTime/s.samples)+' %</strong></div><div>À échéance · récupération<strong class="teal">'+(b?Math.round(100*b.onTime/b.samples)+' %':'—')+'</strong></div><div>P90 / récupération<strong>'+(b?'J'+b.p90:'—')+'</strong></div></div>'}
+function activePlan(){return $('plan').value==='recovery'?data.analysis.recovery.preferred?.plan||data.analysis.baseline:data.analysis[$('plan').value]}
+function filtered(p){const q=$('search').value.trim().toLowerCase(),f=$('filter').value,crit=new Set(p.criticalPath);return data.tasks.filter(t=>(!q||('#'+t.id+' '+t.title).toLowerCase().includes(q))&&(f==='all'||f==='critical'&&crit.has(t.id)||t.priority===f))}
+function renderPlan(){const p=activePlan();$('plan').querySelector('option[value=recovery]').disabled=!data.analysis.recovery.preferred;const by=new Map(data.tasks.map(t=>[t.id,t])),visible=new Set(filtered(p).map(t=>t.id)),crit=new Set(p.criticalPath),rows=p.records.filter(r=>visible.has(r.id));
+ $('visibleCount').textContent=rows.length+' / '+data.tasks.length+' tâches';const ticks=Array.from({length:5},(_,i)=>Math.round(p.total*i/4));$('gantt').innerHTML='<div class="g-row"><div class="muted">Tâche</div><div class="g-scale">'+ticks.map(t=>'<span>J'+t+'</span>').join('')+'</div><div class="muted">Ress.</div></div>'+rows.map(r=>'<div class="g-row"><button class="taskname '+(r.id===chosen?'selected':'')+'" data-task="'+esc(r.id)+'" title="'+esc(by.get(r.id).title)+'">#'+esc(r.id)+' · '+esc(by.get(r.id).title)+'</button><div class="g-grid" style="--step:'+100/Math.min(30,p.total)+'%"><button class="job '+(crit.has(r.id)?'critical ':'')+(r.id===chosen?'selected':'')+'" data-task="'+esc(r.id)+'" style="left:'+100*r.start/p.total+'%;width:'+100*(r.end-r.start)/p.total+'%" title="J'+r.start+' → J'+r.end+'">'+(r.end-r.start)+'j</button></div><span class="muted">R'+r.worker+'</span></div>').join('')+(!rows.length?'<p class="empty">Aucune tâche ne correspond aux filtres.</p>':'');
+ $('taskrows').innerHTML=rows.map(r=>{const t=by.get(r.id);return '<tr><td><button class="taskname '+(r.id===chosen?'selected':'')+'" data-task="'+esc(t.id)+'">#'+esc(t.id)+' · '+esc(t.title)+'</button></td><td><span class="pill '+t.priority+'">'+({high:'Haute',normal:'Normale',low:'Basse'}[t.priority])+'</span></td><td>'+t.duration+' j</td><td>'+(t.deps.length?t.deps.map(x=>'#'+esc(x)).join(', '):'—')+'</td><td>J'+r.start+'–J'+r.end+'</td><td>R'+r.worker+'</td><td>'+(crit.has(t.id)?'<span class="pill critical">Oui</span>':'—')+'</td></tr>'}).join('');
+ renderDetail();renderGraph();
+}
+function renderDetail(){const t=data.tasks.find(x=>x.id===chosen)||data.tasks[0],p=activePlan(),r=p.records.find(x=>x.id===t.id);let link='';try{const u=new URL(t.source);if(!maskRepo&&u.protocol==='https:'&&u.hostname==='github.com'&&!u.username&&!u.password)link=' · <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>'}catch{}
+ $('detail').innerHTML='<strong>#'+esc(t.id)+' · '+esc(t.title)+'</strong> · '+t.duration+' j estimés · J'+r.start+' → J'+r.end+' (R'+r.worker+')'+link+'<div class="data-detail">'+esc(t.evidence||'Hypothèse non renseignée.')+'</div>'}
+function renderGraph(){const p=activePlan(),crit=new Set(p.criticalPath),depths=new Map();function depth(id,trail=new Set()){if(depths.has(id))return depths.get(id);if(trail.has(id))return 0;const t=data.tasks.find(y=>y.id===id),next=new Set(trail).add(id);const v=t.deps.length?1+Math.max(...t.deps.map(x=>depth(x,next))):0;depths.set(id,v);return v}data.tasks.forEach(t=>depth(t.id));const max=Math.max(...depths.values());$('graph').innerHTML='<canvas aria-hidden="true"></canvas>'+Array.from({length:max+1},(_,i)=>'<div class="col">'+data.tasks.filter(t=>depths.get(t.id)===i).map(t=>'<button class="node '+(crit.has(t.id)?'critical ':'')+(t.id===chosen?'selected':'')+'" data-task="'+esc(t.id)+'" data-node="'+esc(t.id)+'"><b>#'+esc(t.id)+' · '+t.duration+' j</b>'+esc(t.title)+'</button>').join('')+'</div>').join('');requestAnimationFrame(draw);}
+function draw(){const root=$('graph'),c=root.querySelector('canvas');if(!c)return;const dpr=devicePixelRatio||1,w=root.scrollWidth,h=root.scrollHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+'px';c.style.height=h+'px';const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const rr=root.getBoundingClientRect(),nodes=new Map([...root.querySelectorAll('[data-node]')].map(n=>[n.dataset.node,n.getBoundingClientRect()]));for(const t of data.tasks){const to=nodes.get(t.id);for(const dep of t.deps){const from=nodes.get(dep);if(!from||!to)continue;const x1=from.right-rr.left,y1=(from.top+from.bottom)/2-rr.top,x2=to.left-rr.left,y2=(to.top+to.bottom)/2-rr.top,mid=(x1+x2)/2;ctx.strokeStyle=dep===chosen||t.id===chosen?'#4ce1c3':'#536e8b';ctx.lineWidth=dep===chosen||t.id===chosen?1.8:1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.bezierCurveTo(mid,y1,mid,y2,x2-4,y2);ctx.stroke();ctx.beginPath();ctx.moveTo(x2-8,y2-3);ctx.lineTo(x2-3,y2);ctx.lineTo(x2-8,y2+3);ctx.stroke();}}}
+function renderRecovery(){const a=data.analysis,b=a.recovery.preferred,rows=a.recovery.front.slice(0,25);$('rec').innerHTML=(b?'<div class="recommend"><strong>Plan préférentiel : J'+b.total+' · '+b.gain+' j récupérés</strong><p style="margin:7px 0 0">'+esc(b.label)+' · '+b.extraResources+' ressource(s) supplémentaire(s), '+b.acceleratedDays+' j d’effort réduit.</p></div>':'<p class="empty">Aucun plan préférentiel.</p>')+'<div class="scroll"><table><thead><tr><th>Option</th><th>Fin</th><th>Gain</th><th>Ressources +</th><th>Accélération</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.label)+'</td><td>J'+x.total+'</td><td>'+x.gain+' j</td><td>'+x.extraResources+'</td><td>'+x.acceleratedDays+' j</td></tr>').join('')+'</tbody></table></div><div class="foot">'+a.recovery.tested+' variantes évaluées ; '+rows.length+' solutions du front affichées.</div>'}
+function renderHistory(){const d=data,related=reports.filter(x=>compatible(d,x.d)).sort((a,b)=>Date.parse(a.d.capturedAt)-Date.parse(b.d.capturedAt));const prior=[...related].reverse().find(x=>Date.parse(x.d.capturedAt)<Date.parse(d.capturedAt));let html='';
+ if(prior){const old=prior.d,oldMap=new Map(old.tasks.map(t=>[t.id,t])),newMap=new Map(d.tasks.map(t=>[t.id,t]));const list=[];for(const t of d.tasks){const p=oldMap.get(t.id);if(!p)list.push(['#'+t.id+' · '+t.title,'Ajoutée','—',t.duration+' j']);else if(JSON.stringify(p)!==JSON.stringify(t))list.push(['#'+t.id+' · '+t.title,'Modifiée',p.duration+' j',t.duration+' j']);}for(const t of old.tasks)if(!newMap.has(t.id))list.push(['#'+t.id+' · '+t.title,'Retirée',t.duration+' j','—']);const delta=d.analysis.baseline.total-old.analysis.baseline.total;html+='<div class="compare-row"><div><span>Capture précédente</span><br><strong>J'+old.analysis.baseline.total+'</strong></div><div class="arr">→</div><div><span>Capture actuelle</span><br><strong>J'+d.analysis.baseline.total+'</strong></div><div><span>Variation de référence</span><br><strong class="'+(delta>0?'orange':'teal')+'">'+(delta>0?'+':'')+delta+' j</strong></div></div><div class="scroll"><table><thead><tr><th>Tâche</th><th>Changement</th><th>Avant</th><th>Après</th></tr></thead><tbody>'+list.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(!list.length?'<p class="empty">Aucun changement dans les tâches importées.</p>':'');}
+ else html+='<p class="empty">Aucune capture antérieure compatible importée.</p>';
+ if(d.comparison&&Array.isArray(d.comparison.changes)){const c=d.comparison;html+='<div class="recommend"><strong>Comparaison déclarée par le moteur</strong><p>'+esc(c.previousFinish)+' j → '+esc(c.currentFinish)+' j · '+c.changes.length+' changement(s).</p>'+c.changes.slice(0,150).map(x=>'<div class="muted">#'+esc(x.id)+' · '+esc(x.title)+' · '+esc(x.type)+'</div>').join('')+'</div>'}
+ html+='<div class="scroll"><table><thead><tr><th>Capture compatible</th><th>Référence</th><th>Incident</th><th>Récupération</th></tr></thead><tbody>'+related.map(x=>'<tr><td>'+esc(new Date(x.d.capturedAt).toLocaleString('fr-FR'))+'</td><td>J'+x.d.analysis.baseline.total+'</td><td>J'+x.d.analysis.scenario.total+'</td><td>'+(x.d.analysis.recovery.preferred?'J'+x.d.analysis.recovery.preferred.total:'—')+'</td></tr>').join('')+'</tbody></table></div>';
+ $('changes').innerHTML=html;
+}
+function renderProof(){$('proof').innerHTML='<div class="proofs">'+Object.keys(names).map(k=>'<div class="proof"><strong>'+names[k]+'</strong><span class="pill '+(checks[k]?'pass':'')+'">'+(checks[k]?'Cohérence vérifiée':'Non disponible')+'</span><div class="muted" style="margin-top:7px">'+(checks[k]?'Durées, dépendances, délais et ressources':'Aucun plan à vérifier')+'</div></div>').join('')+'</div><div class="proofline"><strong>'+esc(fingerprint)+'</strong><div class="muted">Empreinte déclarée des tâches</div><div class="hashline">'+esc(data.inputHash)+'</div><div class="muted" style="margin-top:10px">Empreinte déclarée du moteur</div><div class="hashline">'+esc(data.engineHash)+'</div></div><p class="foot">Ces contrôles détectent des incohérences de contenu ; ils ne garantissent ni la provenance de la capture ni l’authenticité d’un serveur externe.</p>'}
+$('privacy').onclick=()=>{maskRepo=!maskRepo;$('privacy').textContent=maskRepo?'Dépôt masqué':'Dépôt visible';$('privacy').setAttribute('aria-pressed',String(maskRepo));const key=reportKey(data);$('report').innerHTML=reports.map(x=>'<option value="'+esc(x.key)+'">'+esc(modeLabels[x.d.mode]+' · '+displayRepo(x.d.repo)+' · '+new Date(x.d.capturedAt).toLocaleString('fr-FR'))+'</option>').join('');$('report').value=key;render()};$('import').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};$('sample').onclick=()=>{err('');demo()};$('report').onchange=e=>show(e.target.value);$('reset').onclick=()=>{reports=[];err('');demo()};$('plan').onchange=renderPlan;$('search').oninput=renderPlan;$('filter').onchange=renderPlan;$('print').onclick=()=>window.print();document.addEventListener('click',e=>{const t=e.target.closest('[data-task]');if(t){chosen=t.dataset.task;renderPlan()}});window.addEventListener('resize',()=>requestAnimationFrame(draw));$('dropzone').addEventListener('dragover',e=>{e.preventDefault();$('dropzone').classList.add('drag')});$('dropzone').addEventListener('dragleave',e=>{$('dropzone').classList.remove('drag')});$('dropzone').addEventListener('drop',e=>{e.preventDefault();$('dropzone').classList.remove('drag');importFiles([...e.dataTransfer.files])});demo();
+
+let stationKnown=new Set(),stationLoaded=false;
+async function stationPoll(){
+ try {
+ const r=await fetch('/api/snapshot',{cache:'no-store'});if(!r.ok)throw Error('Station inaccessible');const shot=await r.json(),s=shot.state;
+ $('station').innerHTML='<b>'+esc(s.status)+'</b> · '+esc(s.localChecks)+' vérification(s) GitHub · '+esc(s.cloudAttempts)+' / '+esc(s.cloudBudget)+' tentative(s) cloud'+(s.lastCheck?'<div class="muted">Dernier contrôle : '+esc(new Date(s.lastCheck).toLocaleString('fr-FR'))+' · prochaine vérification : '+(s.nextCheck?esc(new Date(s.nextCheck).toLocaleTimeString('fr-FR')):'en cours')+'</div>':'')+(s.notes?.[0]?'<div class="muted">'+esc(s.notes[0].message)+'</div>':'');
+ let fresh=[];
+ for(const x of shot.reports){const k=reportKey(x.d);if(!stationKnown.has(k)){add(x.d,x.name);stationKnown.add(k);fresh.push(x.d)}}
+ if(fresh.length){const cloud=fresh.filter(d=>d.mode==='LIVE_GATEWAY_UNATTESTED').sort((a,b)=>Date.parse(b.capturedAt)-Date.parse(a.capturedAt))[0];const latest=fresh.sort((a,b)=>Date.parse(b.capturedAt)-Date.parse(a.capturedAt))[0];updateSelect(reportKey(cloud||latest));}
+ stationLoaded=true;
+ }catch(e){$('station').textContent='Station arrêtée ou indisponible. Les rapports déjà affichés restent consultables.'}
+}
+if(location.hostname==='127.0.0.1'){$('reset').onclick=()=>{reports=[];stationKnown.clear();err('');demo();stationPoll()};stationPoll();setInterval(stationPoll,5000)}else $('station').textContent='Interface locale (sans station connectée).';
+
+</script></body></html>

@@ -1,0 +1,1267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOMINO — Interactive project demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--p:#121d2c;--p2:#19283b;--line:#2a3b50;--ink:#e9f0f9;--muted:#a6b6ca;--mint:#4ee4c3;--peach:#ffad79;--blue:#88aeff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{width:min(1200px,100%);margin:auto;padding:28px clamp(15px,4vw,40px) 50px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.logo{font-size:13px;font-weight:800;letter-spacing:.15em;color:var(--mint)}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:6px 0;line-height:1.1}h2{font-size:17px;margin:0}p{margin:5px 0;color:var(--muted)}.warning{margin:20px 0;padding:13px 16px;background:#242219;border:1px solid #55482a;border-radius:10px;color:#ffde9d;font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select{padding:10px 14px;border:1px solid var(--line);background:var(--p2);color:var(--ink);border-radius:9px;font:inherit;font-weight:650;cursor:pointer}button[aria-pressed=true]{background:var(--mint);color:#052c23;border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.k,.panel{min-width:0;background:var(--p);border:1px solid var(--line);border-radius:15px;padding:18px}.k small{color:var(--muted)}.k strong{display:block;font-size:39px;line-height:1.25;letter-spacing:-.045em;margin:7px 0}.mint{color:var(--mint)}.peach{color:var(--peach)}.blue{color:var(--blue)}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:15px}.panel{margin:0 0 15px}.grid .panel{margin:0}.row{display:grid;grid-template-columns:95px 1fr 40px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.track{height:22px;background:#26384f;border-radius:5px;overflow:hidden}.fill{height:100%;border-radius:5px}.callout{padding:13px;border-radius:10px;background:#142f30;border:1px solid #295153;margin-top:17px}.callout strong{color:var(--mint)}.hist{height:150px;display:flex;align-items:flex-end;gap:8px;margin-top:15px;overflow:auto}.g{height:100%;flex:1;min-width:25px;display:grid;grid-template-rows:1fr 24px;text-align:center;color:var(--muted);font-size:11px}.bars{display:flex;gap:4px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line)}.bars i{width:40%;max-width:21px;border-radius:4px 4px 0 0}.legend{font-size:12px;color:var(--muted);margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.scroll{overflow:auto}.gantt{min-width:650px}.g-row{display:grid;grid-template-columns:200px 1fr 48px;gap:10px;align-items:center;min-height:33px;border-bottom:1px solid #253246;font-size:12px}.timeline{height:22px;position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--step) - 1px),var(--line) calc(var(--step) - 1px),var(--line) var(--step));border-left:1px solid var(--line)}.block{position:absolute;top:3px;height:16px;border-radius:4px;background:var(--blue);text-align:center;font-size:10px;color:#0a1525;overflow:hidden}.block.critical{background:var(--peach)}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.cmp{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.cmp strong{font-size:28px;letter-spacing:-.04em}.cmp div span{display:block;color:var(--muted);font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:10px}th{color:var(--muted);background:var(--p2)}code{color:var(--muted);overflow-wrap:anywhere;font-size:12px}footer{color:var(--muted);font-size:12px;padding:10px 0}.proof{padding:12px;border:1px solid var(--line);background:#0f1826;border-radius:8px;margin-top:10px}.proof strong{color:var(--mint)}@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.k strong{font-size:32px}.panel{padding:13px}.controls button{font-size:13px}.g-row{grid-template-columns:180px 1fr 42px}}
+</style></head><body><main>
+<header><div><div class="logo">DOMINO</div><h1>Your project, one move ahead.</h1><p>Explore the effect of an issue change before it becomes a missed deadline.</p></div></header>
+<div class="warning" role="status"><strong>Offline interactive demo — synthetic project data.</strong> This public page never connects to your GitHub account or wakes a Fly.io Sprite. The separate live run was confirmed by the operator; see <strong>VALIDATION.md</strong> in the source repository.</div>
+<div class="controls" aria-label="Choose a synthetic project snapshot"><button id="before" aria-pressed="true">1. Original estimate</button><button id="after" aria-pressed="false">2. Increase task #5 by 3 days</button><span id="snapshot" style="color:var(--muted)"></span></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid"><section class="panel"><h2>Counterfactual timeline</h2><p>Modelled working days</p><div id="phases"></div></section><section class="panel"><h2>Risk distribution</h2><p id="risk-note"></p><div id="risk"></div></section></div>
+<section class="panel"><div class="head"><div><h2>Interactive schedule</h2><p>Orange marks the computed critical path.</p></div><div><label for="plan">Plan: </label><select id="plan"><option value="baseline">Baseline</option><option value="scenario">Disruption</option><option value="recovery">Recovery</option></select></div></div><div class="scroll"><div class="gantt" id="gantt"></div></div></section>
+<div class="grid"><section class="panel"><h2>What changed?</h2><div id="comparison"></div></section><section class="panel"><h2>Agent recommendation</h2><div id="decision"></div></section></div>
+<section class="panel"><h2>Consistency evidence</h2><p id="checks"></p><div class="proof"><strong id="hash-status">Checking task hash…</strong><div>Declared task SHA-256</div><code id="hash"></code></div><p>Reports contain simulations, not empirical predictions or externally attested results.</p></section>
+<footer>Original project demo for Fly.io Hack-mas 2026 · No paid AI API, no account credentials, no external writes.</footer></main>
+<script type="application/json" id="data-before">{
+  "schema": "domino-evidence/1",
+  "capturedAt": "2026-12-26T23:23:29.310Z",
+  "mode": "FIXTURE",
+  "repo": "domino-fixture/project",
+  "capacity": 3,
+  "engineHash": "0d40558857dc4c3f9eaba014c01df0df8cbe4942b18180f32a9a9e0d142a7e6c",
+  "inputHash": "0222403b631d5a5b58c0a5dd27186b8cbbb365d48beec7ff1afd71bfb4722c46",
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Scope definition",
+      "duration": 2,
+      "deps": [],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; aucune dépendance explicite détectée"
+    },
+    {
+      "id": "2",
+      "title": "Data contract",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "3",
+      "title": "Interactive mockup",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "4",
+      "title": "Data connector",
+      "duration": 4,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #2"
+    },
+    {
+      "id": "5",
+      "title": "Calculation engine",
+      "duration": 5,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:5d ; dépendances explicites #2"
+    },
+    {
+      "id": "6",
+      "title": "User interface",
+      "duration": 4,
+      "deps": [
+        "3",
+        "2"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #3, #2"
+    },
+    {
+      "id": "7",
+      "title": "Integration tests",
+      "duration": 3,
+      "deps": [
+        "4",
+        "5",
+        "6"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #4, #5, #6"
+    },
+    {
+      "id": "8",
+      "title": "Documentation",
+      "duration": 2,
+      "deps": [
+        "6"
+      ],
+      "priority": "low",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; dépendances explicites #6"
+    },
+    {
+      "id": "9",
+      "title": "Final demonstration",
+      "duration": 1,
+      "deps": [
+        "7",
+        "8"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:1d ; dépendances explicites #7, #8"
+    }
+  ],
+  "analysis": {
+    "baseline": {
+      "capacity": 3,
+      "policy": "critical",
+      "total": 14,
+      "effort": 27,
+      "utilization": 64,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 5,
+          "end": 10,
+          "worker": 1,
+          "duration": 5
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 3,
+          "duration": 4
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 10,
+          "end": 13,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 13,
+          "end": 14,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 14,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "scenario": {
+      "capacity": 2,
+      "policy": "critical",
+      "total": 18,
+      "effort": 27,
+      "utilization": 75,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 1,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 9,
+          "end": 14,
+          "worker": 1,
+          "duration": 5
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 14,
+          "end": 17,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 17,
+          "end": 18,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 14,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "events": [
+      {
+        "id": "5",
+        "delay": 3
+      }
+    ],
+    "release": {
+      "5": 8
+    },
+    "delta": 4,
+    "recovery": {
+      "tested": 67,
+      "preferred": {
+        "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+        "extraResources": 0,
+        "policy": "critical",
+        "accelerations": [
+          {
+            "id": "1",
+            "days": 1
+          },
+          {
+            "id": "5",
+            "days": 1
+          }
+        ],
+        "acceleratedDays": 2,
+        "total": 16,
+        "gain": 2,
+        "gap": 2,
+        "label": "−1 j · Scope definition / −1 j · Calculation engine",
+        "plan": {
+          "capacity": 2,
+          "policy": "critical",
+          "total": 16,
+          "effort": 25,
+          "utilization": 78,
+          "records": [
+            {
+              "id": "1",
+              "title": "Scope definition",
+              "start": 0,
+              "end": 1,
+              "worker": 1,
+              "duration": 1
+            },
+            {
+              "id": "2",
+              "title": "Data contract",
+              "start": 1,
+              "end": 4,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "3",
+              "title": "Interactive mockup",
+              "start": 1,
+              "end": 4,
+              "worker": 2,
+              "duration": 3
+            },
+            {
+              "id": "4",
+              "title": "Data connector",
+              "start": 4,
+              "end": 8,
+              "worker": 1,
+              "duration": 4
+            },
+            {
+              "id": "6",
+              "title": "User interface",
+              "start": 4,
+              "end": 8,
+              "worker": 2,
+              "duration": 4
+            },
+            {
+              "id": "5",
+              "title": "Calculation engine",
+              "start": 8,
+              "end": 12,
+              "worker": 1,
+              "duration": 4
+            },
+            {
+              "id": "8",
+              "title": "Documentation",
+              "start": 8,
+              "end": 10,
+              "worker": 2,
+              "duration": 2
+            },
+            {
+              "id": "7",
+              "title": "Integration tests",
+              "start": 12,
+              "end": 15,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "9",
+              "title": "Final demonstration",
+              "start": 15,
+              "end": 16,
+              "worker": 1,
+              "duration": 1
+            }
+          ],
+          "criticalPath": [
+            "1",
+            "2",
+            "4",
+            "7",
+            "9"
+          ],
+          "dependencyMinimum": 12,
+          "depth": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 3,
+            "8": 3,
+            "9": 4
+          }
+        }
+      },
+      "front": [
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            },
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 2,
+          "total": 16,
+          "gain": 2,
+          "gap": 2,
+          "label": "−1 j · Scope definition / −1 j · Calculation engine"
+        },
+        {
+          "key": "[1,\"critical\",[{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 16,
+          "gain": 2,
+          "gap": 2,
+          "label": "+1 ressource / −1 j · Calculation engine"
+        },
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 17,
+          "gain": 1,
+          "gap": 3,
+          "label": "−1 j · Scope definition"
+        },
+        {
+          "key": "[1,\"critical\",[]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [],
+          "acceleratedDays": 0,
+          "total": 17,
+          "gain": 1,
+          "gap": 3,
+          "label": "+1 ressource"
+        }
+      ]
+    },
+    "risk": {
+      "scenario": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 18,
+        "p50": 20,
+        "p90": 20,
+        "min": 18,
+        "max": 20,
+        "onTime": 50,
+        "mean": 19.19375,
+        "histogram": [
+          {
+            "day": 18,
+            "count": 50
+          },
+          {
+            "day": 19,
+            "count": 29
+          },
+          {
+            "day": 20,
+            "count": 81
+          }
+        ]
+      },
+      "recovery": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 18,
+        "p50": 18,
+        "p90": 19,
+        "min": 16,
+        "max": 19,
+        "onTime": 108,
+        "mean": 17.7,
+        "histogram": [
+          {
+            "day": 16,
+            "count": 50
+          },
+          {
+            "day": 18,
+            "count": 58
+          },
+          {
+            "day": 19,
+            "count": 52
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "baseline": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 3,
+      "finish": 14,
+      "passed": true
+    },
+    "scenario": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 18,
+      "passed": true
+    },
+    "recovery": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 16,
+      "passed": true
+    }
+  },
+  "comparison": null,
+  "limits": [
+    "Inputs are issue labels and explicit dependency lines; not measured forecasts.",
+    "Plan heuristic, not proven globally optimal.",
+    "Risk frequencies assumed and seeded, not empirical.",
+    "Hash identifies the normalized input, not independent proof of a real gateway or identity.",
+    "No remote write performed."
+  ]
+}
+</script>
+<script type="application/json" id="data-after">{
+  "schema": "domino-evidence/1",
+  "capturedAt": "2026-12-26T23:23:29.477Z",
+  "mode": "FIXTURE",
+  "repo": "domino-fixture/project",
+  "capacity": 3,
+  "engineHash": "0d40558857dc4c3f9eaba014c01df0df8cbe4942b18180f32a9a9e0d142a7e6c",
+  "inputHash": "c4cc4dcabd4d1be1831df213a1b9d5bd9dae79fc676bffab0248f07652ea3c85",
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Scope definition",
+      "duration": 2,
+      "deps": [],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; aucune dépendance explicite détectée"
+    },
+    {
+      "id": "2",
+      "title": "Data contract",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "3",
+      "title": "Interactive mockup",
+      "duration": 3,
+      "deps": [
+        "1"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #1"
+    },
+    {
+      "id": "4",
+      "title": "Data connector",
+      "duration": 4,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #2"
+    },
+    {
+      "id": "5",
+      "title": "Calculation engine",
+      "duration": 8,
+      "deps": [
+        "2"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:8d ; dépendances explicites #2"
+    },
+    {
+      "id": "6",
+      "title": "User interface",
+      "duration": 4,
+      "deps": [
+        "3",
+        "2"
+      ],
+      "priority": "normal",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:4d ; dépendances explicites #3, #2"
+    },
+    {
+      "id": "7",
+      "title": "Integration tests",
+      "duration": 3,
+      "deps": [
+        "4",
+        "5",
+        "6"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:3d ; dépendances explicites #4, #5, #6"
+    },
+    {
+      "id": "8",
+      "title": "Documentation",
+      "duration": 2,
+      "deps": [
+        "6"
+      ],
+      "priority": "low",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:2d ; dépendances explicites #6"
+    },
+    {
+      "id": "9",
+      "title": "Final demonstration",
+      "duration": 1,
+      "deps": [
+        "7",
+        "8"
+      ],
+      "priority": "high",
+      "estimate": "label",
+      "source": "",
+      "evidence": "Estimation : effort:1d ; dépendances explicites #7, #8"
+    }
+  ],
+  "analysis": {
+    "baseline": {
+      "capacity": 3,
+      "policy": "critical",
+      "total": 17,
+      "effort": 30,
+      "utilization": 59,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 5,
+          "end": 13,
+          "worker": 1,
+          "duration": 8
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 3,
+          "duration": 4
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 13,
+          "end": 16,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 16,
+          "end": 17,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 17,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "scenario": {
+      "capacity": 2,
+      "policy": "critical",
+      "total": 21,
+      "effort": 30,
+      "utilization": 71,
+      "records": [
+        {
+          "id": "1",
+          "title": "Scope definition",
+          "start": 0,
+          "end": 2,
+          "worker": 1,
+          "duration": 2
+        },
+        {
+          "id": "2",
+          "title": "Data contract",
+          "start": 2,
+          "end": 5,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "3",
+          "title": "Interactive mockup",
+          "start": 2,
+          "end": 5,
+          "worker": 2,
+          "duration": 3
+        },
+        {
+          "id": "4",
+          "title": "Data connector",
+          "start": 5,
+          "end": 9,
+          "worker": 1,
+          "duration": 4
+        },
+        {
+          "id": "6",
+          "title": "User interface",
+          "start": 5,
+          "end": 9,
+          "worker": 2,
+          "duration": 4
+        },
+        {
+          "id": "5",
+          "title": "Calculation engine",
+          "start": 9,
+          "end": 17,
+          "worker": 1,
+          "duration": 8
+        },
+        {
+          "id": "8",
+          "title": "Documentation",
+          "start": 9,
+          "end": 11,
+          "worker": 2,
+          "duration": 2
+        },
+        {
+          "id": "7",
+          "title": "Integration tests",
+          "start": 17,
+          "end": 20,
+          "worker": 1,
+          "duration": 3
+        },
+        {
+          "id": "9",
+          "title": "Final demonstration",
+          "start": 20,
+          "end": 21,
+          "worker": 1,
+          "duration": 1
+        }
+      ],
+      "criticalPath": [
+        "1",
+        "2",
+        "5",
+        "7",
+        "9"
+      ],
+      "dependencyMinimum": 17,
+      "depth": {
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "events": [
+      {
+        "id": "5",
+        "delay": 3
+      }
+    ],
+    "release": {
+      "5": 8
+    },
+    "delta": 4,
+    "recovery": {
+      "tested": 67,
+      "preferred": {
+        "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+        "extraResources": 0,
+        "policy": "critical",
+        "accelerations": [
+          {
+            "id": "1",
+            "days": 1
+          },
+          {
+            "id": "5",
+            "days": 1
+          }
+        ],
+        "acceleratedDays": 2,
+        "total": 19,
+        "gain": 2,
+        "gap": 2,
+        "label": "−1 j · Scope definition / −1 j · Calculation engine",
+        "plan": {
+          "capacity": 2,
+          "policy": "critical",
+          "total": 19,
+          "effort": 28,
+          "utilization": 74,
+          "records": [
+            {
+              "id": "1",
+              "title": "Scope definition",
+              "start": 0,
+              "end": 1,
+              "worker": 1,
+              "duration": 1
+            },
+            {
+              "id": "2",
+              "title": "Data contract",
+              "start": 1,
+              "end": 4,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "3",
+              "title": "Interactive mockup",
+              "start": 1,
+              "end": 4,
+              "worker": 2,
+              "duration": 3
+            },
+            {
+              "id": "4",
+              "title": "Data connector",
+              "start": 4,
+              "end": 8,
+              "worker": 1,
+              "duration": 4
+            },
+            {
+              "id": "6",
+              "title": "User interface",
+              "start": 4,
+              "end": 8,
+              "worker": 2,
+              "duration": 4
+            },
+            {
+              "id": "5",
+              "title": "Calculation engine",
+              "start": 8,
+              "end": 15,
+              "worker": 1,
+              "duration": 7
+            },
+            {
+              "id": "8",
+              "title": "Documentation",
+              "start": 8,
+              "end": 10,
+              "worker": 2,
+              "duration": 2
+            },
+            {
+              "id": "7",
+              "title": "Integration tests",
+              "start": 15,
+              "end": 18,
+              "worker": 1,
+              "duration": 3
+            },
+            {
+              "id": "9",
+              "title": "Final demonstration",
+              "start": 18,
+              "end": 19,
+              "worker": 1,
+              "duration": 1
+            }
+          ],
+          "criticalPath": [
+            "1",
+            "2",
+            "5",
+            "7",
+            "9"
+          ],
+          "dependencyMinimum": 15,
+          "depth": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 3,
+            "8": 3,
+            "9": 4
+          }
+        }
+      },
+      "front": [
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1},{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            },
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 2,
+          "total": 19,
+          "gain": 2,
+          "gap": 2,
+          "label": "−1 j · Scope definition / −1 j · Calculation engine"
+        },
+        {
+          "key": "[1,\"critical\",[{\"id\":\"5\",\"days\":1}]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "5",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 19,
+          "gain": 2,
+          "gap": 2,
+          "label": "+1 ressource / −1 j · Calculation engine"
+        },
+        {
+          "key": "[0,\"critical\",[{\"id\":\"1\",\"days\":1}]]",
+          "extraResources": 0,
+          "policy": "critical",
+          "accelerations": [
+            {
+              "id": "1",
+              "days": 1
+            }
+          ],
+          "acceleratedDays": 1,
+          "total": 20,
+          "gain": 1,
+          "gap": 3,
+          "label": "−1 j · Scope definition"
+        },
+        {
+          "key": "[1,\"critical\",[]]",
+          "extraResources": 1,
+          "policy": "critical",
+          "accelerations": [],
+          "acceleratedDays": 0,
+          "total": 20,
+          "gain": 1,
+          "gap": 3,
+          "label": "+1 ressource"
+        }
+      ]
+    },
+    "risk": {
+      "scenario": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 21,
+        "p50": 23,
+        "p90": 23,
+        "min": 21,
+        "max": 23,
+        "onTime": 50,
+        "mean": 22.19375,
+        "histogram": [
+          {
+            "day": 21,
+            "count": 50
+          },
+          {
+            "day": 22,
+            "count": 29
+          },
+          {
+            "day": 23,
+            "count": 81
+          }
+        ]
+      },
+      "recovery": {
+        "samples": 160,
+        "seed": 2026,
+        "probability": 25,
+        "delay": 2,
+        "deadline": 21,
+        "p50": 21,
+        "p90": 22,
+        "min": 19,
+        "max": 22,
+        "onTime": 108,
+        "mean": 20.7,
+        "histogram": [
+          {
+            "day": 19,
+            "count": 50
+          },
+          {
+            "day": 21,
+            "count": 58
+          },
+          {
+            "day": 22,
+            "count": 52
+          }
+        ]
+      }
+    }
+  },
+  "checks": {
+    "baseline": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 3,
+      "finish": 17,
+      "passed": true
+    },
+    "scenario": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 21,
+      "passed": true
+    },
+    "recovery": {
+      "tasks": 9,
+      "dependencyEdges": 12,
+      "resourceSlots": 2,
+      "finish": 19,
+      "passed": true
+    }
+  },
+  "comparison": {
+    "previousHash": "0222403b631d5a5b58c0a5dd27186b8cbbb365d48beec7ff1afd71bfb4722c46",
+    "previousFinish": 14,
+    "currentFinish": 17,
+    "delta": 3,
+    "changes": [
+      {
+        "id": "5",
+        "type": "changed",
+        "title": "Calculation engine",
+        "fields": [
+          "duration",
+          "evidence"
+        ],
+        "beforeDuration": 5,
+        "afterDuration": 8
+      }
+    ]
+  },
+  "limits": [
+    "Inputs are issue labels and explicit dependency lines; not measured forecasts.",
+    "Plan heuristic, not proven globally optimal.",
+    "Risk frequencies assumed and seeded, not empirical.",
+    "Hash identifies the normalized input, not independent proof of a real gateway or identity.",
+    "No remote write performed."
+  ]
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),B=JSON.parse($('data-before').textContent),A=JSON.parse($('data-after').textContent);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let d=B;
+const colors={baseline:'var(--blue)',scenario:'var(--peach)',recovery:'var(--mint)'};
+function select(s){d=s;$('before').setAttribute('aria-pressed',s===B);$('after').setAttribute('aria-pressed',s===A);$('snapshot').textContent=s===B?'Task #5 · 5 days estimated':'Task #5 · 8 days estimated';render()}
+function render(){const a=d.analysis,b=a.recovery.preferred;const vals=[['Baseline','J'+a.baseline.total,'blue','Initial model'],['Disruption','J'+a.scenario.total,'peach','+'+(a.scenario.total-a.baseline.total)+' days'],['Recovery','J'+b.total,'mint',b.gain+' modelled days recovered'],['Alternatives checked',a.recovery.tested,'','Heuristic search']];$('kpis').innerHTML=vals.map(([n,v,c,l])=>'<div class="k"><small>'+n+'</small><strong class="'+c+'">'+v+'</strong><small>'+l+'</small></div>').join('');
+const max=Math.max(a.baseline.total,a.scenario.total,b.total);$('phases').innerHTML=[['Baseline',a.baseline.total,'baseline'],['Disruption',a.scenario.total,'scenario'],['Recovery',b.total,'recovery']].map(([l,v,c])=>'<div class="row"><span>'+l+'</span><div class="track"><div class="fill" style="width:'+100*v/max+'%;background:'+colors[c]+'"></div></div><b>J'+v+'</b></div>').join('')+'<div class="callout"><strong>'+b.gain+' days recovered</strong> · remaining gap '+(b.total-a.baseline.total)+' days compared with the baseline.</div>';
+const r=a.risk,s=r.scenario,t=r.recovery,days=[...new Set([...s.histogram,...t.histogram].map(x=>x.day))].sort((x,y)=>x-y),mx=Math.max(...s.histogram.map(x=>x.count),...t.histogram.map(x=>x.count)),count=(z,q)=>z.histogram.find(x=>x.day===q)?.count||0;
+$('risk-note').textContent=s.samples+' assumed random trials · deadline J'+s.deadline;
+$('risk').innerHTML='<div class="legend"><i class="dot" style="background:var(--peach)"></i>Disruption &nbsp; <i class="dot" style="background:var(--mint)"></i>Recovery</div><div class="hist">'+days.map(q=>'<div class="g"><div class="bars"><i style="background:var(--peach);height:'+100*count(s,q)/mx+'%" title="'+count(s,q)+' trials"></i><i style="background:var(--mint);height:'+100*count(t,q)/mx+'%" title="'+count(t,q)+' trials"></i></div><span>J'+q+'</span></div>').join('')+'</div><p>On-time simulations: <strong class="peach">'+Math.round(s.onTime/s.samples*100)+'%</strong> → <strong class="mint">'+Math.round(t.onTime/t.samples*100)+'%</strong></p>';
+$('comparison').innerHTML=d===B?'<p>Select the second snapshot to model a controlled change in a single task estimate.</p><div class="callout">Original reference: <strong>J14</strong></div>':'<div class="cmp"><div><span>Original</span><strong>J'+B.analysis.baseline.total+'</strong></div><div>→</div><div><span>Modified</span><strong>J'+A.analysis.baseline.total+'</strong></div><div><span>Change</span><strong class="peach">+'+A.comparison.delta+' days</strong></div></div><table><thead><tr><th>Issue</th><th>Before</th><th>After</th></tr></thead><tbody>'+A.comparison.changes.map(x=>'<tr><td>#'+esc(x.id)+' · '+esc(x.title)+'</td><td>'+x.beforeDuration+' d</td><td>'+x.afterDuration+' d</td></tr>').join('')+'</tbody></table>';
+$('decision').innerHTML='<div class="callout"><strong>'+(d===B?'INITIALIZE':'REVIEW_DELAY')+'</strong><p>Offline example of an advisory decision. Review the proposed adjustments with a project owner; never modify issues automatically.</p></div><p>'+esc(b.label.replace(/ j\b/g,' d'))+'</p><p>'+b.extraResources+' extra resource(s) · '+b.acceleratedDays+' days of estimated effort reduction.</p>';
+$('checks').textContent=Object.keys(d.checks).map(k=>k+': '+(d.checks[k].passed?'pass':'fail')).join(' · ');$('hash').textContent=d.inputHash;hashCheck(d);renderGantt()}
+function renderGantt(){const k=$('plan').value,a=d.analysis,p=k==='recovery'?a.recovery.preferred.plan:a[k],crit=new Set(p.criticalPath);$('gantt').innerHTML='<div class="g-row"><span>Task</span><div class="ticks">'+[0,1,2,3,4].map(x=>'<span>J'+Math.round(p.total*x/4)+'</span>').join('')+'</div><span>Worker</span></div>'+p.records.map(r=>'<div class="g-row"><span>#'+esc(r.id)+' '+esc(r.title)+'</span><div class="timeline" style="--step:'+100/p.total+'%"><div class="block '+(crit.has(r.id)?'critical':'')+'" title="J'+r.start+' to J'+r.end+'" style="left:'+100*r.start/p.total+'%;width:'+100*(r.end-r.start)/p.total+'%">'+(r.end-r.start)+'d</div></div><span>R'+r.worker+'</span></div>').join('')}
+async function hashCheck(x){let label='Browser hash unavailable';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x.tasks)));const h=[...new Uint8Array(b)].map(y=>y.toString(16).padStart(2,'0')).join('');label=h===x.inputHash?'Task SHA-256 matches the embedded report':'Task hash mismatch'}catch{}if(d===x)$('hash-status').textContent=label;}
+$('before').onclick=()=>select(B);$('after').onclick=()=>select(A);$('plan').onchange=renderGantt;select(B);
+</script></body></html>

@@ -1,0 +1,12 @@
+# Keep runtime artifacts and private information out of public source control.
+.env*
+*.token
+*.pem
+*.key
+DOMINO-*.json
+fixture-before.json
+fixture-after.json
+domino-agent-state/
+agent-fixture/
+reports/
+agent-state/

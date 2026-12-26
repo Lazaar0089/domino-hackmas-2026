@@ -1,0 +1,132 @@
+{
+  "fixture": true,
+  "repo": "domino-fixture/project",
+  "issues": [
+    {
+      "number": 1,
+      "state": "open",
+      "title": "Scope definition",
+      "labels": [
+        {
+          "name": "effort:2d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Fictional demonstration issue."
+    },
+    {
+      "number": 2,
+      "state": "open",
+      "title": "Data contract",
+      "labels": [
+        {
+          "name": "effort:3d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Depends on: #1"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "title": "Interactive mockup",
+      "labels": [
+        {
+          "name": "effort:3d"
+        },
+        {
+          "name": "priority:normal"
+        }
+      ],
+      "body": "Depends on: #1"
+    },
+    {
+      "number": 4,
+      "state": "open",
+      "title": "Data connector",
+      "labels": [
+        {
+          "name": "effort:4d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Depends on: #2"
+    },
+    {
+      "number": 5,
+      "state": "open",
+      "title": "Calculation engine",
+      "labels": [
+        {
+          "name": "effort:8d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Depends on: #2"
+    },
+    {
+      "number": 6,
+      "state": "open",
+      "title": "User interface",
+      "labels": [
+        {
+          "name": "effort:4d"
+        },
+        {
+          "name": "priority:normal"
+        }
+      ],
+      "body": "Depends on: #3, #2"
+    },
+    {
+      "number": 7,
+      "state": "open",
+      "title": "Integration tests",
+      "labels": [
+        {
+          "name": "effort:3d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Depends on: #4, #5, #6"
+    },
+    {
+      "number": 8,
+      "state": "open",
+      "title": "Documentation",
+      "labels": [
+        {
+          "name": "effort:2d"
+        },
+        {
+          "name": "priority:low"
+        }
+      ],
+      "body": "Depends on: #6"
+    },
+    {
+      "number": 9,
+      "state": "open",
+      "title": "Final demonstration",
+      "labels": [
+        {
+          "name": "effort:1d"
+        },
+        {
+          "name": "priority:high"
+        }
+      ],
+      "body": "Depends on: #7, #8"
+    }
+  ]
+}
